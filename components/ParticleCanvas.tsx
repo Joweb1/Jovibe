@@ -79,7 +79,8 @@ export const ParticleCanvas: React.FC<ParticleCanvasProps> = ({ theme }) => {
   const offscreenCanvasRef = useRef<HTMLCanvasElement>(null);
   
   const particles = useRef<Particle[]>([]);
-  const animationFrameId = useRef<number>();
+  // Fix: Added initial value to useRef to satisfy TypeScript requirements in some environments (Expected 1 arguments, but got 0)
+  const animationFrameId = useRef<number | undefined>(undefined);
   const currentStateIndex = useRef(0);
   const stateTimer = useRef<number>(0);
 

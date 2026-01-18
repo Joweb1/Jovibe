@@ -5,6 +5,7 @@ import { CustomCursor } from './components/CustomCursor';
 import { MainSite } from './components/MainSite';
 import { IntroRain } from './components/IntroRain';
 import { Theme } from './types';
+import { AudioEngine } from './components/AudioEngine';
 
 const App: React.FC = () => {
   const [theme, setTheme] = useState<Theme>('dark');
@@ -12,16 +13,17 @@ const App: React.FC = () => {
   const [transitioning, setTransitioning] = useState(false);
 
   const toggleTheme = () => {
+    AudioEngine.playConfirm();
     setTheme(prev => prev === 'dark' ? 'light' : 'dark');
   };
 
   useEffect(() => {
     document.body.style.backgroundColor = theme === 'dark' ? '#000' : '#f8fafc';
-    // Dynamically manage overflow to allow scrolling only when main site is shown
     document.body.style.overflow = showMain ? 'auto' : 'hidden';
   }, [theme, showMain]);
 
   const handleLaunch = () => {
+    AudioEngine.playStartup();
     setTransitioning(true);
     setTimeout(() => {
       setShowMain(true);
@@ -38,14 +40,13 @@ const App: React.FC = () => {
           className={`fixed inset-0 z-50 transition-all duration-1000 ease-in-out transform
             ${transitioning ? 'scale-[3] blur-[100px] opacity-0 pointer-events-none' : 'scale-100 blur-0 opacity-100'}`}
         >
-          {/* New Intro-specific Rain Background */}
           <IntroRain theme={theme} />
-          
           <ParticleCanvas theme={theme} />
           
           <div className="absolute inset-0 flex items-center justify-center pt-[60vh] z-20">
             <button
               onClick={handleLaunch}
+              onMouseEnter={() => AudioEngine.playBlip(600, 0.05)}
               className={`group relative flex items-center gap-3 px-8 py-4 rounded-full border transition-all duration-500 backdrop-blur-xl overflow-hidden
                 ${theme === 'dark' 
                   ? 'bg-white/5 border-white/20 hover:border-red-500/50 hover:shadow-[0_0_40px_rgba(239,68,68,0.4)]' 
@@ -74,10 +75,10 @@ const App: React.FC = () => {
         </div>
       )}
 
-      {/* Theme Toggle accessible throughout - Now at bottom right */}
       <div className="fixed bottom-8 right-8 z-[250]">
         <button 
           onClick={toggleTheme}
+          onMouseEnter={() => AudioEngine.playBlip(1200, 0.02)}
           aria-label="Toggle Theme"
           className={`group relative flex items-center justify-center w-14 h-14 rounded-2xl border transition-all duration-300 backdrop-blur-md overflow-hidden shadow-2xl
             ${theme === 'dark' 
