@@ -7,7 +7,7 @@ import { TrustCard } from './TrustCard';
 export const HomeHero: React.FC<{ theme: Theme; navigate: (v: View) => void }> = ({ theme, navigate }) => (
   <section className="py-24 px-6 md:px-12 max-w-7xl mx-auto pt-40 pb-32 text-center">
     <div className="inline-block px-4 py-1 mb-6 rounded-full border border-pink-500/30 text-pink-500 text-xs font-bold uppercase tracking-widest">AI-Powered Startup Lab</div>
-    <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-[0.9]">We Build Startup-Ready <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-pink-500 to-red-500 animate-gradient-x">Apps in Days</span>, Not Months.</h1>
+    <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-[0.9]">We Build Startup-Ready <br /><span className="text-red-500">Apps in Days</span>, Not Months.</h1>
     <p className={`text-xl md:text-2xl max-w-3xl mx-auto mb-12 font-medium ${theme === 'dark' ? 'text-white/60' : 'text-slate-900/60'}`}>Jovibe Code is an AI-driven startup lab helping African founders launch MVPs, apps, and digital products in as little as 3–7 days — even for free.</p>
     <div className="flex flex-col md:flex-row items-center justify-center gap-6">
       <button onClick={() => navigate('start-project')} onMouseEnter={() => AudioEngine.playBlip(500, 0.05)} className={`px-8 py-4 rounded-full font-bold uppercase tracking-widest transition-all ${theme === 'dark' ? 'bg-white text-black hover:bg-red-500 hover:text-white hover:shadow-[0_0_30px_#ef4444]' : 'bg-slate-900 text-white hover:bg-red-600 shadow-xl'}`}>Start a Project</button>
